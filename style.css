@@ -86,24 +86,21 @@ h1::after {
     color: inherit;
     cursor: pointer;
     transition: 0.3s ease;
+    -webkit-tap-highlight-color: transparent; /* Убирает стандартную подсветку при нажатии на телефоне */
 }
 
-/* Эффект при наведении ТОЛЬКО для устройств с мышкой (ПК) */
+/* Эффект при наведении ТОЛЬКО для ПК (на телефонах полностью отключен) */
 @media (hover: hover) and (pointer: fine) {
     .nav-item:hover {
-        transform: scale(1.03); /* 1.1 может вылезать за края сетки, 1.03 аккуратнее, но можно вернуть 1.1 */
+        transform: scale(1.1);
         color: #e74c3c; /* Текст станет красным */
         border-color: #1a1a1a; /* Рамка станет темнее */
         background-color: #fcfcfc; /* Фон чуть-чуть изменится */
     }
-}
 
-/* Мгновенная реакция при нажатии (для телефонов и ПК, не залипает при возврате) */
-.nav-item:active {
-    transform: scale(0.98);
-    color: #e74c3c;
-    border-color: #1a1a1a;
-    background-color: #fcfcfc;
+    .nav-item:hover .nav-text {
+        color: #e74c3c;
+    }
 }
 
 /* Левая часть: 35% под иконку */
@@ -140,17 +137,6 @@ h1::after {
     color: #1a1a1a;
     text-align: left;
     transition: color 0.3s ease;
-}
-
-/* Чтобы текст внутри .nav-text тоже менял цвет при наведении/нажатии */
-@media (hover: hover) and (pointer: fine) {
-    .nav-item:hover .nav-text {
-        color: #e74c3c;
-    }
-}
-
-.nav-item:active .nav-text {
-    color: #e74c3c;
 }
 
 .back-button {
@@ -223,8 +209,10 @@ footer {
     text-decoration: none;
 }
 
-.footer-bottom a:hover { 
-    text-decoration: underline; 
+@media (hover: hover) and (pointer: fine) {
+    .footer-bottom a:hover { 
+        text-decoration: underline; 
+    }
 }
 
 /* Мобильная версия */
@@ -312,7 +300,7 @@ footer {
     .nav-text {
         flex: 0 0 auto !important;
         width: 100%;
-        padding-left: 0; /* Убираем левый отступ от десктопной версии */
+        padding-left: 0;
         font-size: 1.7rem !important; 
         text-align: center;
         display: block;
