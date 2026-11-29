@@ -32,13 +32,13 @@ body {
 /* 2. Контентная часть */
 main {
     flex: 1 0 auto;
-    padding: 0 3rem;  /* 20px отступы по бокам, чтобы текст не лип к краям */
+    padding: 0 3rem;  /* Отступы по бокам, чтобы текст не лип к краям */
 }
 
 /* 3. Заголовок */
 h1 {
     font-family: "Unbounded", sans-serif;
-    font-size: 2.2rem;     /* 48px */
+    font-size: 2.2rem;     /* ~35px */
     font-weight: 200;
     color: #1a1a1a;
     text-align: left;
@@ -47,7 +47,7 @@ h1 {
     padding-bottom: 0.93rem;  /* ~15px */
 }
 
-/* 3. линия послк заголовка */
+/* 3. Линия после заголовка */
 h1::after {
     content: "";
     display: block;
@@ -60,99 +60,110 @@ h1::after {
 
 /* 4. Навигация (Сетка) */
 .nav-menu {
-  display: grid;
-  /* Всегда 2 колонки */
-  grid-template-columns: 1fr 1fr; 
-  /* Отступ между карточками 16px */
-  gap: 1rem; 
-  width: 100%;
-  padding: 1rem;
-  box-sizing: border-box;
+    display: grid;
+    /* Всегда 2 колонки */
+    grid-template-columns: 1fr 1fr; 
+    /* Отступ между карточками 16px */
+    gap: 1rem; 
+    width: 100%;
+    padding: 1rem;
+    box-sizing: border-box;
 }
 
 .nav-item {
-  display: flex;
-  flex-direction: row;
-  align-items: center; /* Центрирует иконку и текст по вертикали */
-  justify-content: space-between;
-  
-  /* Увеличиваем padding сверху и снизу, чтобы карточка стала выше */
-  padding: 2rem 1rem; 
-  min-height: 9rem; /* Гарантирует высоту всей карточки */
-  
-  border: 1px solid #e0e0e0;
-  border-radius: 1rem;
-  text-decoration: none;
-  transition: 0.3s ease;
+    display: flex;
+    flex-direction: row;
+    align-items: center; /* Центрирует иконку и текст по вертикали */
+    justify-content: space-between;
+    
+    /* Увеличиваем padding сверху и снизу, чтобы карточка стала выше */
+    padding: 2rem 1rem; 
+    min-height: 9rem; /* Гарантирует высоту всей карточки */
+    
+    border: 1px solid #e0e0e0;
+    border-radius: 1rem;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Эффект при наведении ТОЛЬКО для устройств с мышкой (ПК) */
+@media (hover: hover) and (pointer: fine) {
+    .nav-item:hover {
+        transform: scale(1.03); /* 1.1 может вылезать за края сетки, 1.03 аккуратнее, но можно вернуть 1.1 */
+        color: #e74c3c; /* Текст станет красным */
+        border-color: #1a1a1a; /* Рамка станет темнее */
+        background-color: #fcfcfc; /* Фон чуть-чуть изменится */
+    }
+}
+
+/* Мгновенная реакция при нажатии (для телефонов и ПК, не залипает при возврате) */
+.nav-item:active {
+    transform: scale(0.98);
+    color: #e74c3c;
+    border-color: #1a1a1a;
+    background-color: #fcfcfc;
 }
 
 /* Левая часть: 35% под иконку */
 .icon-wrapper {
-  flex: 0 0 35%; 
-  /* 1. Задаем жесткий размер области для иконки */
-  height: 12rem;   /* Высота области иконки */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+    flex: 0 0 35%; 
+    /* Задаем жесткий размер области для иконки */
+    height: 12rem;   /* Высота области иконки */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
 }
 
 .nav-icon {
-  /* 2. Заставляем любую картинку занять максимум места в этой области */
-  width: 100%;
-  height: 100%;
-  
-  /* 3. КЛЮЧЕВОЕ СВОЙСТВО: 
-     contain — вписывает картинку целиком, сохраняя пропорции, без обрезки.
-     Если png прямоугольный, он просто отцентрируется. */
-  object-fit: contain; 
-  
-  transition: transform 0.3s ease;
+    /* Заставляем любую картинку занять максимум места в этой области */
+    width: 100%;
+    height: 100%;
+    
+    /* contain — вписывает картинку целиком, сохраняя пропорции, без обрезки */
+    object-fit: contain; 
+    transition: transform 0.3s ease;
 }
 
 /* Правая часть: 65% под текст */
 .nav-text {
-  flex: 0 0 65%;
-  padding-left: 2rem; /* Отступ от иконки */
-  
-  font-family: "Inter", sans-serif;
-  font-weight: 200;
-  font-size: 3rem;
-  line-height: 1.3;
-  color: #1a1a1a;
-  text-align: left;
+    flex: 0 0 65%;
+    padding-left: 2rem; /* Отступ от иконки */
+    box-sizing: border-box;
+    
+    font-family: "Inter", sans-serif;
+    font-weight: 200;
+    font-size: 3rem;
+    line-height: 1.3;
+    color: #1a1a1a;
+    text-align: left;
+    transition: color 0.3s ease;
 }
 
-
-
-
-.nav-item {
-    text-decoration: none; 
-    color: inherit;       
-    cursor: pointer;      
-    transition: 0.3s; /* Чтобы изменения происходили плавно */
+/* Чтобы текст внутри .nav-text тоже менял цвет при наведении/нажатии */
+@media (hover: hover) and (pointer: fine) {
+    .nav-item:hover .nav-text {
+        color: #e74c3c;
+    }
 }
 
-/* Эффект при наведении мышки */
-.nav-item:hover {
-    transform: scale(1.1);
-    color: #e74c3c; /* Текст станет красным (как линия под заголовком) */
-    border-color: #1a1a1a; /* Рамка станет темнее */
-    background-color: #fcfcfc; /* Фон чуть-чуть изменится */
+.nav-item:active .nav-text {
+    color: #e74c3c;
 }
 
 .back-button {
-      /* 1. Убираем синий цвет и подчеркивание */
-      color: #ff9773ff;         
-      text-decoration: none;   /* Удаляет нижнее подчеркивание */
-  
-      /* 2. Меняем шрифт */
-      font-family: "Unbounded", sans-serif; 
-      font-size: 1rem;
-      font-weight: lighter;
-      transition: 0.3s;        /* Плавная смена цвета при наведении */
-}
+    /* 1. Убираем синий цвет и подчеркивание */
+    color: #ff9773ff;         
+    text-decoration: none;   /* Удаляет нижнее подчеркивание */
 
+    /* 2. Меняем шрифт */
+    font-family: "Unbounded", sans-serif; 
+    font-size: 1rem;
+    font-weight: lighter;
+    transition: 0.3s;        /* Плавная смена цвета при наведении */
+}
 
 /* 5. Футер */
 footer {
@@ -195,7 +206,9 @@ footer {
     margin-bottom: 0.5rem;
 }
 
-.footer-logo span { color: #e74c3c; }
+.footer-logo span { 
+    color: #e74c3c; 
+}
 
 .footer-bottom {
     border-top: 1px solid #f5f5f5;
@@ -210,12 +223,11 @@ footer {
     text-decoration: none;
 }
 
-.footer-bottom a:hover { text-decoration: underline; }
+.footer-bottom a:hover { 
+    text-decoration: underline; 
+}
 
-
-
-
-
+/* Мобильная версия */
 @media (max-width: 64rem) { 
 
     /* 1. Исправляем тело страницы, чтобы ничего не торчало вбок */
@@ -240,13 +252,13 @@ footer {
         display: block;
     }
 
-    /* 3. Уменьшаем заголовок (был 5rem, стал 2.5rem), чтобы он не распирал экран */
+    /* 3. Уменьшаем заголовок */
     h1 {
-        font-size: 2rem !important; /* Уменьшаем размер текста */
-        margin: 2rem 1rem 1.5rem !important; /* Меньше отступы */
+        font-size: 2rem !important;
+        margin: 2rem 1rem 1.5rem !important;
         text-align: center;
         line-height: 1.2;
-        word-wrap: break-word; /* Перенос длинных слов */
+        word-wrap: break-word;
     }
 
     /* 4. Линия под заголовком (центрируем) */
@@ -256,7 +268,7 @@ footer {
         width: 4rem;
     }
 
-    /* 5. Контентная область (уменьшаем боковые поля с 3rem до 1rem) */
+    /* 5. Контентная область */
     main {
         padding: 0 1rem !important;
         width: 100%;
@@ -279,46 +291,40 @@ footer {
         min-height: auto;
     }
 
-/* 8. Увеличиваем иконки для мобильной версии */
+    /* 8. Увеличиваем иконки для мобильной версии */
     .icon-wrapper {
         flex: 0 0 auto !important;
         width: 100%;
-        /* Увеличиваем высоту контейнера под иконку */
         height: 10rem; 
-        margin-bottom: 1.5rem; /* Чуть больше отступ до текста */
+        margin-bottom: 1.5rem;
         display: flex;
         justify-content: center;
         align-items: center;
     }
 
     .nav-icon {
-        /* Увеличиваем саму иконку до 10rem (~160px) */
         width: 12rem;
         height: 9rem;
         object-fit: contain;
-        /* Добавляем плавность для зума, если он настроен */
         transition: transform 0.3s ease;
     }
 
     .nav-text {
         flex: 0 0 auto !important;
         width: 100%;
-        /* Оставляем читаемый размер для Unbounded */
+        padding-left: 0; /* Убираем левый отступ от десктопной версии */
         font-size: 1.7rem !important; 
         text-align: center;
         display: block;
     }
 
     .back-button {
-      /* 1. Убираем синий цвет и подчеркивание */
-      color: #ff9773ff;         
-      text-decoration: none;   /* Удаляет нижнее подчеркивание */
-  
-      /* 2. Меняем шрифт */
-      font-family: "Unbounded", sans-serif; 
-      font-size: 1rem;
-      font-weight: lighter;
-      transition: 0.3s;        /* Плавная смена цвета при наведении */
+        color: #ff9773ff;         
+        text-decoration: none;
+        font-family: "Unbounded", sans-serif; 
+        font-size: 1rem;
+        font-weight: lighter;
+        transition: 0.3s;
     }
 
     /* 9. Футер (в один столбик) */
@@ -331,4 +337,4 @@ footer {
         grid-template-columns: 1fr !important;
         gap: 1.5rem;
     }
-} 
+}
