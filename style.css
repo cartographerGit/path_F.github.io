@@ -153,6 +153,7 @@ footer {
     display: flex;
     justify-content: space-between; /* Разносит текст влево, а иконки вправо */
     align-items: center;            /* Выравнивает по вертикали */
+    width: 100%;
     gap: 2rem;
 }
 
@@ -168,6 +169,7 @@ footer {
 .footer-right {
     display: flex;
     flex-direction: row;
+    align-items: center;
     gap: 2rem; /* Расстояние между тремя иконками */
 }
 
