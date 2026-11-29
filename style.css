@@ -71,7 +71,7 @@ h1::after {
 .nav-item {
     display: flex;
     flex-direction: row;
-    align-items: center; /* Центрирует иконку и текст по вертикали */
+    align-items: center;
     justify-content: space-between;
     padding: 2rem 1rem; 
     min-height: 9rem;
@@ -81,60 +81,10 @@ h1::after {
     color: inherit;
     cursor: pointer;
     transition: 0.3s ease;
-    -webkit-tap-highlight-color: transparent; /* Убирает подсветку при нажатии на телефоне */
-}
-
-/* 5. Дополнительные материалы (3 колонки на ПК) */
-.materials-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 равные колонки в один ряд */
-    gap: 1.5rem;
-    width: 100%;
-    padding: 1rem;
-    margin-bottom: 3rem;
-    box-sizing: border-box;
-}
-
-.material-item {
-    display: flex;
-    flex-direction: column; /* Картинка сверху, название снизу */
-    align-items: center;
-    text-align: center;
-    padding: 1.5rem 1rem;
-    border: 1px solid #e0e0e0;
-    border-radius: 1rem;
-    text-decoration: none;
-    color: inherit;
-    transition: 0.3s ease;
     -webkit-tap-highlight-color: transparent;
 }
 
-.material-img-wrapper {
-    width: 100%;
-    height: 12rem; /* Одинаковая высота для всех 3 картинок */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 1rem;
-    overflow: hidden;
-}
-
-.material-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain; /* Сохраняет пропорции без обрезки */
-}
-
-.material-name {
-    font-family: "Inter", sans-serif;
-    font-weight: 200;
-    font-size: 1.5rem;
-    line-height: 1.3;
-    color: #1a1a1a;
-    transition: color 0.3s ease;
-}
-
-/* Эффект при наведении ТОЛЬКО для ПК (на телефонах полностью отключен) */
+/* Эффект при наведении ТОЛЬКО для ПК */
 @media (hover: hover) and (pointer: fine) {
     .nav-item:hover {
         transform: scale(1.1);
@@ -186,6 +136,68 @@ h1::after {
     font-size: 1rem;
     font-weight: lighter;
     transition: 0.3s;
+}
+
+/* 5. Дополнительные материалы (3 равные колонки в ряд на ПК) */
+.materials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 3rem;
+    box-sizing: border-box;
+}
+
+.material-item {
+    display: flex;
+    flex-direction: column; /* Картинка сверху, название снизу */
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.material-img-wrapper {
+    width: 100%;
+    height: 12rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.material-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.material-name {
+    font-family: "Inter", sans-serif;
+    font-weight: 200;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    color: #1a1a1a;
+    transition: color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .material-item:hover {
+        transform: scale(1.05);
+        border-color: #1a1a1a;
+        background-color: #fcfcfc;
+    }
+
+    .material-item:hover .material-name {
+        color: #e74c3c;
+    }
 }
 
 /* 6. Футер */
@@ -325,7 +337,6 @@ footer {
         transition: transform 0.3s ease;
     }
 
-    /* Текст на телефоне: по центру и крупнее */
     .nav-text {
         flex: 0 0 auto !important;
         width: 100%;
@@ -335,6 +346,21 @@ footer {
         font-size: 2.1rem !important;
         text-align: center !important;
         display: block;
+    }
+
+    /* Дополнительные материалы на телефоне (1 колонка) */
+    .materials-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem;
+        padding: 0.5rem;
+    }
+
+    .material-img-wrapper {
+        height: 10rem;
+    }
+
+    .material-name {
+        font-size: 1.8rem !important;
     }
 
     .back-button {
