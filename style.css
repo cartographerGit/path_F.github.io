@@ -84,6 +84,56 @@ h1::after {
     -webkit-tap-highlight-color: transparent; /* Убирает подсветку при нажатии на телефоне */
 }
 
+/* 5. Дополнительные материалы (3 колонки на ПК) */
+.materials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 равные колонки в один ряд */
+    gap: 1.5rem;
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 3rem;
+    box-sizing: border-box;
+}
+
+.material-item {
+    display: flex;
+    flex-direction: column; /* Картинка сверху, название снизу */
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.material-img-wrapper {
+    width: 100%;
+    height: 12rem; /* Одинаковая высота для всех 3 картинок */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.material-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Сохраняет пропорции без обрезки */
+}
+
+.material-name {
+    font-family: "Inter", sans-serif;
+    font-weight: 200;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    color: #1a1a1a;
+    transition: color 0.3s ease;
+}
+
 /* Эффект при наведении ТОЛЬКО для ПК (на телефонах полностью отключен) */
 @media (hover: hover) and (pointer: fine) {
     .nav-item:hover {
@@ -138,7 +188,7 @@ h1::after {
     transition: 0.3s;
 }
 
-/* 5. Футер */
+/* 6. Футер */
 footer {
     flex-shrink: 0;
     padding: 3rem; 
